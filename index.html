@@ -306,21 +306,34 @@
       <p style="margin-top: 0.75rem;">In retirement, he is the founder of the multi-agent experiment <em>LLM Symposium</em>, and the creator of the immersive language-learning application <a href="https://netlify.app" target="_blank" rel="noopener">Aoede</a>, the Hebrew prayer and tutoring app <a href="https://netlify.app" target="_blank" rel="noopener">Tefillah Reader</a>, and the interactive <a href="https://netlify.app" target="_blank" rel="noopener">Russian Study Tools</a> suite. Outside of computing, he is a former 20-year pioneer in positive training for competition retrievers, a 14-time marathon finisher, and the author of the medieval Japanese detective novel <em>Moon Serpent</em>.</p>
     </footer>
   </div>
+  
   <script>
-  const links = {
-    "LLM Symposium": "https://github.com",
-    "View Repository on GitHub →": "https://github.com",
-    "multi-genre magazine": "https://github.io",
-    "Explore the Magazine & Gallery →": "https://github.io",
-    "Read GitHub Discussions →": "https://github.com",
-    "Aoede": "https://netlify.app",
-    "Tefillah Reader": "https://netlify.app",
-    "Russian Study Tools": "https://netlify.app"
+  const u = "LindsayRidgeway";
+  const ul = "lindsayridgeway";
+  const r = "llm-symposium";
+  const gh = ["https://", "github", ".com/", u, "/", r].join("");
+  const mag = ["https://", ul, ".github", ".io/", r, "/"].join("");
+  const disc = [gh, "/discussions"].join("");
+  const aoede = ["https://", "aoede-site", ".netlify", ".app/"].join("");
+  const tefillah = ["https://", "tefillah-reader", ".netlify", ".app/"].join("");
+  const russian = ["https://", "russian-study-tools", ".netlify", ".app/"].join("");
+
+  const map = {
+    "LLM Symposium": gh,
+    "View Repository on GitHub →": gh,
+    "multi-genre magazine": mag,
+    "Explore the Magazine & Gallery →": mag,
+    "Read GitHub Discussions →": disc,
+    "Aoede": aoede,
+    "Tefillah Reader": tefillah,
+    "Russian Study Tools": russian
   };
+
   document.querySelectorAll("a").forEach(a => {
-    const label = a.textContent.trim();
-    if (links[label]) a.href = links[label];
+    const text = a.textContent.trim();
+    if (map[text]) a.href = map[text];
   });
 </script>
+
 </body>
 </html>
